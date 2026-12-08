@@ -342,6 +342,7 @@ class Report
             throw new \Exception('No positions found, required in field positions');
         }
         $lineTotals = [];
+
         foreach (($data['positions'] ?? []) as $position) {
             $item = new SupplyChainTradeLineItem();
             $item->associatedDocumentLineDocument = DocumentLineDocument::create((string) $position['position']);
@@ -369,7 +370,7 @@ class Report
             $item->delivery = new LineTradeDelivery();
             $item->delivery->billedQuantity = Quantity::create(
                 number_format($amount, 4, '.', ''),
-                ($position['einheit_symbol'] ?? null) ?: 'H84'
+                ($position['zugferd_code'] ?? null) ?: 'C62'
             );
 
             $item->specifiedLineTradeSettlement = new LineTradeSettlement();
