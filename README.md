@@ -139,6 +139,9 @@ unter `/opt/homebrew/Cellar/ghostscript/<version>/share/ghostscript/iccprofiles/
 bereit. Die JAR separat installieren; das Paket lädt nichts herunter und verwendet
 keinen Online-Validator. Der Serverprozess braucht Lesezugriff auf JAR und ICC
 sowie Ausführungsrechte für Java/Ghostscript.
+Wenn die Route einen fehlenden Pfad oder eine nicht lesbare Datei meldet,
+den genannten Schlüssel (`mustang_jar` oder `icc_profile`) in der aktiven
+Instanzkonfiguration und den Dateizugriff des PHP-Prozesses prüfen.
 
 `Report::validate()` prüft EN16931-XML nun zusätzlich mit Mustang.
 Die globale XSD-Prüfung allein erkennt keine fehlenden Geschäftsregel-Pflichtangaben.

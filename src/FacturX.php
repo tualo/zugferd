@@ -5,18 +5,28 @@ namespace Tualo\Office\Zugferd;
 class FacturX
 {
     public function __construct(
-        private string $mustangJar,
-        private string $iccProfile,
+        string $mustangJar,
+        string $iccProfile,
         private string $javaBinary = 'java',
         private string $ghostscriptBinary = 'gs'
     ) {
-        foreach ([$mustangJar, $iccProfile] as $file) {
-            if (!is_file($file) || !is_readable($file)) {
-                throw new \RuntimeException('ZUGFeRD: Datei fehlt oder ist nicht lesbar: ' . $file);
-            }
+        $this->mustangJar = self::resolveFile($mustangJar, 'mustang_jar');
+        $this->iccProfile = self::resolveFile($iccProfile, 'icc_profile');
+    }
+
+    private string $mustangJar;
+    private string $iccProfile;
+
+    private static function resolveFile(string $file, string $key): string
+    {
+        if (trim($file) === '') {
+            throw new \RuntimeException('ZUGFeRD: In der Konfiguration [zugferd] fehlt ein Pfad für ' . $key . '.');
         }
-        $this->mustangJar = realpath($mustangJar);
-        $this->iccProfile = realpath($iccProfile);
+        $path = realpath($file);
+        if ($path === false || !is_file($path) || !is_readable($path)) {
+            throw new \RuntimeException('ZUGFeRD: Datei für [zugferd] ' . $key . ' fehlt oder ist nicht lesbar: ' . $file);
+        }
+        return $path;
     }
 
     public function validateXml(string $xml): void
