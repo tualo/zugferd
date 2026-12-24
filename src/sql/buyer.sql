@@ -1,3 +1,4 @@
+
 insert into blg_buyer_rechnung (`key`,val,id)
 
 with x as (
@@ -28,8 +29,6 @@ union
 select 'line3' `key`, strasse val, id from x
 union
 select 'postcode' `key`, plz val, id from x
-union 
-select 'city' `key`, ort val, id from x
 union 
 select 'city' `key`, ort val, id from x
 union

@@ -3,7 +3,7 @@ DELIMITER ;
 create table if not exists electronic_schemes (
     id varchar(10) primary key,
     name varchar(255)
-);
+)  ;
 
 insert ignore  into electronic_schemes (id, name) values ('EM', 'E-Mail-Adresse');
 insert ignore  into electronic_schemes (id, name) values ('0204', 'Leitweg-ID');
@@ -61,3 +61,8 @@ INSERT IGNORE INTO `ds_access` (`append`,`delete`,`read`,`role`,`table_name`,`wr
 INSERT IGNORE INTO `ds_access` (`append`,`delete`,`read`,`role`,`table_name`,`write`) VALUES ('0','0','0','administration','adressen_electronic_scheme','0') ; 
 REPLACE INTO `docsystem_ds` (`table_name`) VALUES ('adressen_electronic_scheme') ; 
 SET FOREIGN_KEY_CHECKS=1;
+
+call fill_ds('adressen_electronic_scheme');
+call fill_ds_column('adressen_electronic_scheme');
+call fill_ds_reference_tables('adressen_electronic_scheme');
+
